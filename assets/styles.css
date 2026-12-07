@@ -124,9 +124,14 @@ linear-gradient(145deg,#121a1a,#0b1011);position:relative;overflow:hidden}
 .pageHero{padding-top:110px;padding-bottom:72px;background:radial-gradient(circle at 85% 20%,rgba(66,224,196,.12),transparent 30%)}.pageHero h1{max-width:900px}.lead{font-size:20px;max-width:850px}
 .processList{display:grid;gap:16px}.processList article{display:grid;grid-template-columns:58px 1fr;gap:20px;padding:24px;border:1px solid var(--line);background:var(--panel);border-radius:20px}.processList article>span{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#03110e;font-weight:950;font-size:20px}.processList h2{margin:0 0 6px;font-family:Georgia,serif}.processList p{margin:0;color:var(--muted)}
 .ctaBand{display:flex;align-items:center;justify-content:space-between;gap:30px}.paymentCards{grid-template-columns:repeat(3,1fr)}.creditExample{max-width:760px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel)}.creditExample div{display:flex;justify-content:space-between;gap:20px;padding:18px 22px;border-bottom:1px solid var(--line)}.creditExample .total{border:0;background:rgba(66,224,196,.1);color:var(--teal)}.smallPrint{font-size:14px;max-width:800px}.checkList{display:grid;gap:10px;padding-left:0;list-style:none}.checkList li:before{content:"✓";color:var(--teal);font-weight:900;margin-right:10px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.serviceBox,.trustCard{padding:30px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#151d1d,#0c1212)}
+.serviceBox h2,.trustCard h2{font-family:Georgia,serif;font-size:34px;line-height:1.12;margin:10px 0 20px}.serviceBox li{margin:11px 0;color:#c0c9c7}
+.trustCard{box-shadow:var(--shadow)}.detailList{display:grid;gap:0;margin:24px 0}.detailList div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.detailList dt{color:var(--muted)}.detailList dd{margin:0;color:#fff;font-weight:800}.detailList a{color:var(--teal)}
+.trustGrid .card{min-height:245px}.trustGrid .card p{margin-bottom:0}
 .faqList{display:grid;gap:12px;max-width:960px}.faqList details{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:0 22px}.faqList summary{cursor:pointer;font-weight:900;font-size:18px;padding:20px 34px 20px 0;color:#f3f8f7}.faqList p{color:var(--muted);margin:0 0 20px}
 @media(max-width:960px){
-.links{display:none}.heroGrid,.two,.foot{grid-template-columns:1fr}.hero{min-height:auto}
+.links{display:none}.heroGrid,.two,.foot,.grid2{grid-template-columns:1fr}.hero{min-height:auto}
 h1{font-size:50px}.cards,.projects,.steps{grid-template-columns:1fr 1fr}.stats,.area-grid{grid-template-columns:1fr 1fr}.reviews{grid-template-columns:1fr}.formIntro{align-items:start}.tenantSubnav{top:80px}.paymentCards{grid-template-columns:1fr}
 }
 @media(max-width:650px){
