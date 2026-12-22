@@ -66,7 +66,7 @@
     document.addEventListener('submit',event=>{
       const form=event.target;
       if(form.matches('.enquiryForm,.tenantFullApplicationForm')){
-        window.gtag('event','generate_lead',{form_type:form.classList.contains('tenantFullApplicationForm')?'tenant_buyer':'enquiry'});
+        window.gtag('event','enquiry_submit_attempt',{form_type:form.classList.contains('tenantFullApplicationForm')?'tenant_buyer':'enquiry'});
       }
     });
   });
@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded',function(){
       btn.textContent=defaultButtonText;
 
       if(success){
+        window.gtag?.('event','generate_lead',{form_type:'enquiry'});
         form.reset();
         if(status)status.textContent='Thank you. Your enquiry has been received and we will be in touch shortly.';
       }else if(status){
@@ -130,6 +131,23 @@ document.addEventListener('DOMContentLoaded',function(){
 
       if(!result||result.type!=='asg-enquiry-result')return;
       finishSubmission(result.success===true);
+    });
+
+    // The established backend already accepts Message. Bundle optional property details
+    // into that field rather than requiring a change to the Google Apps Script.
+    form.addEventListener('formdata',event=>{
+      const data=event.formData;
+      const details=[['PropertyLocation','Location/postcode'],['PropertyBedrooms','Bedrooms'],['PropertyRent','Expected monthly rent (£)'],['PropertyParking','Off-road parking']];
+      const lines=[];
+      details.forEach(([key,label])=>{
+        const value=String(data.get(key)||'').trim();
+        if(value)lines.push(label+': '+value);
+        data.delete(key);
+      });
+      if(form.querySelector('.landlord-enquiry-details')){
+        lines.push('Enquiry page: '+location.pathname);
+        data.set('Message',String(data.get('Message')||'')+'\n\n'+lines.join('\n'));
+      }
     });
 
     form.addEventListener('submit',()=>{
